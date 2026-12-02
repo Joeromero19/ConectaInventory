@@ -9,6 +9,8 @@ namespace ConectaInventory.Data
         {
         }
 
+        public DbSet<ConfiguracionDashboard> ConfiguracionesDashboard { get; set; }
+        public DbSet<AccesoDashboard> AccesosDashboard { get; set; }
         public DbSet<EventoAuditoria> EventosAuditoria { get; set; }
         public DbSet<Usuario> Usuarios { get; set; }
         public DbSet<CategoriaEquipo> Categorias { get; set; }
@@ -42,6 +44,9 @@ namespace ConectaInventory.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<ConfiguracionDashboard>().Property(x=>x.Id).ValueGeneratedNever();
+            modelBuilder.Entity<AccesoDashboard>().HasIndex(x=>new {x.UsuarioId,x.Destino}).IsUnique();
+            modelBuilder.Entity<AccesoDashboard>().HasOne<Usuario>().WithMany().HasForeignKey(x=>x.UsuarioId).OnDelete(DeleteBehavior.Restrict);
 
             // Restricciones de unicidad del diccionario de datos (seccion 9.4.6)
             modelBuilder.Entity<Usuario>().HasIndex(u => u.NombreUsuario).IsUnique();

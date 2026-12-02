@@ -22,6 +22,30 @@ namespace ConectaInventory.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ConectaInventory.Models.AccesoDashboard", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Destino")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId", "Destino")
+                        .IsUnique();
+
+                    b.ToTable("AccesosDashboard");
+                });
+
             modelBuilder.Entity("ConectaInventory.Models.ActaBaja", b =>
                 {
                     b.Property<int>("Id")
@@ -190,6 +214,22 @@ namespace ConectaInventory.Migrations
                         .IsUnique();
 
                     b.ToTable("CodigosQR");
+                });
+
+            modelBuilder.Entity("ConectaInventory.Models.ConfiguracionDashboard", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DiasAlerta")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DiasPeriodo")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ConfiguracionesDashboard");
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.DetalleDevolucion", b =>
@@ -1021,6 +1061,15 @@ namespace ConectaInventory.Migrations
                         .IsUnique();
 
                     b.ToTable("Usuarios");
+                });
+
+            modelBuilder.Entity("ConectaInventory.Models.AccesoDashboard", b =>
+                {
+                    b.HasOne("ConectaInventory.Models.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.ActaBaja", b =>
