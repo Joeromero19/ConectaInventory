@@ -21,6 +21,11 @@
                     </button>
                     <div class="collapse navbar-collapse" id="menu">
                         <ul class="navbar-nav me-auto">
+                            <li class="nav-item"><a class="nav-link" asp-controller="Usuarios" asp-action="Perfil">Mi perfil</a></li>
+                            @if (User.IsInRole(RolNombre.Administrador)) {
+                                <li class="nav-item"><a class="nav-link" asp-controller="Usuarios" asp-action="Index">Usuarios</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="Usuarios" asp-action="Auditoria">Auditoría</a></li>
+                            }
                             @* Menu segun rol (documento 9.4.2) *@
                             @if (User.IsInRole(RolNombre.Bodeguero))
                             {
@@ -41,6 +46,7 @@
                             }
                             @if (!User.IsInRole(RolNombre.Beneficiario)) { <li class="nav-item"><a class="nav-link" asp-controller="Inventario" asp-action="Stock">Stock</a></li> }
                             @if (User.IsInRole(RolNombre.Beneficiario) || User.IsInRole(RolNombre.Administrador) || User.IsInRole(RolNombre.Bodeguero)) { <li class="nav-item"><a class="nav-link" asp-controller="Prestamos" asp-action="Index">Préstamos</a></li> }
+                            @if (User.IsInRole(RolNombre.Administrador) || User.IsInRole(RolNombre.SoporteTecnico)) { <li class="nav-item"><a class="nav-link" asp-controller="Mantenimiento" asp-action="Index">Mantenimiento</a></li> }
                         </ul>
                         <form asp-controller="Account" asp-action="Logout" method="post" class="d-flex align-items-center">
                             <span class="navbar-text me-3">@User.Identity.Name (@(User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value))</span>
@@ -67,7 +73,7 @@
     </div>
 
     <footer class="border-top footer text-muted">
-        <div class="container">ConectaInventory - Analisis de Sistemas, Grupo 301 - Sprint 02 (Módulos 01 y 02)</div>
+        <div class="container">ConectaInventory - Analisis de Sistemas, Grupo 301 - Sprint 04 (Módulos 01 a 04)</div>
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
