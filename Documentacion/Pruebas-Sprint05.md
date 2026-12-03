@@ -275,8 +275,6 @@ Los resultados corresponden a los escenarios ejecutados y no representan una cer
 - Verificación exhaustiva del contenido de los reportes exportados.
 - Regresión exhaustiva de los cinco módulos.
 - Revisión de la advertencia CS9113.
-- Publicación de las ramas de integración en GitHub.
-- Incorporación definitiva de los cambios en master.
 
 La conciliación local del historial de migraciones ya no constituye una actividad pendiente.
 
@@ -297,6 +295,7 @@ ConectaInventory_Evidencias_Sprint05.docx.
 
 Las evidencias originales corresponden a ConectaInventoryDB_Final. Los registros de consola y las comprobaciones finales corresponden a ConectaInventoryDB_Integracion.
 
+
 ## Conclusión
 
 Las pruebas realizadas permitieron comprobar el funcionamiento principal del Dashboard y su integración con los cuatro módulos anteriores de ConectaInventory.
@@ -305,8 +304,13 @@ Los indicadores respondieron correctamente a los cambios del inventario, los pr�
 
 La integración final permitió resolver los conflictos entre ramas, recuperar los componentes necesarios del módulo de Mantenimiento y establecer un historial coherente de migraciones para los cinco módulos.
 
-La solución compiló correctamente, con cero errores y una advertencia conocida. Las cinco migraciones se aplicaron satisfactoriamente sobre la base de datos de integración y las siete comprobaciones funcionales finales fueron satisfactorias.
+Las cinco migraciones se aplicaron satisfactoriamente sobre la base de datos de integración y las siete comprobaciones funcionales finales fueron satisfactorias.
 
-El Sprint 05 cuenta con una implementación funcional, pruebas principales satisfactorias e integración local con los cuatro sprints anteriores.
+La publicación de las ramas de integración y su incorporación definitiva en master finalizaron satisfactoriamente mediante los Pull Requests #4 y #5.
 
-Los escenarios complementarios no ejecutados permanecen documentados como pendientes, junto con la publicación de las ramas y su incorporación definitiva en master.
+La rama master fue sincronizada localmente y recompilada con cero errores, una advertencia CS9113 y un tiempo de compilación de 9,694 segundos.
+
+El Sprint 05 cuenta con una implementación funcional, pruebas principales satisfactorias e integración definitiva con los cuatro sprints anteriores en la rama master.
+
+Los escenarios complementarios no ejecutados y las pruebas exhaustivas de regresión permanecen documentados como pendientes.
+

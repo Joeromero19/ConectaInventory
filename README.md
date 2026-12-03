@@ -33,9 +33,9 @@ Centralizar la administración de activos tecnológicos, controlar los préstamo
 | Sprint 04 | Gestión de Usuarios y Permisos | Implementado, probado e integrado |
 | Sprint 05 | Dashboard y Reportes | Implementado, probado e integrado |
 
-Los cinco módulos se encuentran integrados localmente en la rama `integration/sprint05`, con compilación exitosa, migraciones conciliadas y pruebas básicas de integración satisfactorias.
+Los cinco módulos se encuentran integrados en la rama `master`, con compilación exitosa, migraciones conciliadas y pruebas básicas de integración satisfactorias.
 
-La publicación de las ramas de integración y su incorporación definitiva en `master` se encuentran pendientes.
+Las ramas de integración fueron publicadas correctamente en GitHub e incorporadas en `master` mediante los Pull Requests #4 y #5. La rama principal fue sincronizada localmente y recompilada con cero errores y una advertencia conocida CS9113.
 
 ## Funcionalidades del sistema
 
@@ -312,7 +312,7 @@ Ramas correspondientes al desarrollo y la integración:
 
 La integración local se realizó de manera incremental, conservando las funcionalidades implementadas y corrigiendo los conflictos entre ramas.
 
-La publicación de las ramas de integración y su incorporación en master se realizarán mediante el flujo de control de versiones establecido para el proyecto.
+La publicación e integración en master finalizaron satisfactoriamente mediante los Pull Requests #4 y #5. El commit de integración final corresponde a 421104c6.
 
 ## Seguridad
 
