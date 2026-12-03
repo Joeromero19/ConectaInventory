@@ -1,3 +1,4 @@
+
 # ConectaInventory
 
 Sistema de gestión de inventario y activos tecnológicos para la Fundación Comunitaria de Apoyo Tecnológico ConectaRed.
@@ -26,13 +27,15 @@ Centralizar la administración de activos tecnológicos, controlar los préstamo
 
 | Sprint | Módulo | Estado |
 |---|---|---|
-| Sprint 01 | Gestión de Inventario y Activos | Implementado |
-| Sprint 02 | Control de Préstamos y Solicitudes | Implementado |
-| Sprint 03 | Mantenimiento y Soporte Técnico | Implementado |
-| Sprint 04 | Gestión de Usuarios y Permisos | Implementado con pruebas funcionales |
-| Sprint 05 | Dashboard y Reportes | Implementado con pruebas funcionales |
+| Sprint 01 | Gestión de Inventario y Activos | Implementado e integrado |
+| Sprint 02 | Control de Préstamos y Solicitudes | Implementado e integrado |
+| Sprint 03 | Mantenimiento y Soporte Técnico | Implementado e integrado |
+| Sprint 04 | Gestión de Usuarios y Permisos | Implementado, probado e integrado |
+| Sprint 05 | Dashboard y Reportes | Implementado, probado e integrado |
 
-La integración definitiva en master y las pruebas completas de regresión se encuentran pendientes de verificación.
+Los cinco módulos se encuentran integrados localmente en la rama `integration/sprint05`, con compilación exitosa, migraciones conciliadas y pruebas básicas de integración satisfactorias.
+
+La publicación de las ramas de integración y su incorporación definitiva en `master` se encuentran pendientes.
 
 ## Funcionalidades del sistema
 
@@ -68,7 +71,7 @@ La integración definitiva en master y las pruebas completas de regresión se en
 - Administración de perfiles técnicos.
 - Consulta de alertas preventivas.
 
-La declaración de un equipo como irreparable no implica su baja definitiva automática.
+La declaración de un equipo como irreparable no implica su baja definitiva automática. La decisión de baja corresponde al administrador mediante el proceso establecido en el Módulo 01.
 
 ### Módulo 04 – Gestión de Usuarios y Permisos
 
@@ -110,42 +113,67 @@ El proyecto utiliza el patrón Modelo-Vista-Controlador (MVC), separando la lóg
 
 Directorios principales:
 
-- Controllers/: controladores de la aplicación.
-- Models/: entidades y modelos del sistema.
-- Views/: interfaces desarrolladas con Razor.
-- Data/: contexto y configuración de la base de datos.
-- Services/: servicios y lógica de negocio.
-- Migrations/: migraciones de Entity Framework Core.
-- wwwroot/: recursos estáticos.
-- Documentacion/: documentación técnica y pruebas funcionales.
+- `Controllers/`: controladores de la aplicación.
+- `Models/`: entidades y modelos del sistema.
+- `Views/`: interfaces desarrolladas con Razor.
+- `Data/`: contexto y configuración de la base de datos.
+- `Services/`: servicios y lógica de negocio.
+- `Migrations/`: migraciones de Entity Framework Core.
+- `wwwroot/`: recursos estáticos.
+- `Documentacion/`: documentación técnica y pruebas funcionales.
 
 ## Base de datos
 
 Motor: SQL Server LocalDB.
 
-Base de datos configurada para las pruebas de integración:
+Base de datos configurada para las pruebas finales de integración:
 
-`ConectaInventoryDB_Final`
+`ConectaInventoryDB_Integracion`
 
 Cadena de conexión:
 
-`Server=(localdb)\mssqllocaldb;Database=ConectaInventoryDB_Final;Trusted_Connection=True;MultipleActiveResultSets=true`
+```text
+Server=(localdb)\mssqllocaldb;Database=ConectaInventoryDB_Integracion;Trusted_Connection=True;MultipleActiveResultSets=true
+```
 
-### Migraciones aplicadas en el entorno de pruebas
+La configuración se encuentra en los archivos:
 
-| Identificador | Migración |
-|---|---|
-| 20261126035106 | Sprint01Inicial | Aplicada
-| 20261126042706 | Sprint02Prestamos | Aplicada
-| 20261126050506 | Sprint03Mantenimiento | Pendiente de conciliacion
-| 20261202190059 | Sprint04UsuariosPermisos | Aplicada, incluye componentes del Sprint 03
-| 20261202225324 | Sprint05DashboardReportes | Aplicada
+- `appsettings.json`
+- `appsettings.Development.json`
 
-La migración independiente Sprint03Mantenimiento pertenece a la rama feature/sprint03-mantenimiento. 
-En el entorno local integrado, los componentes del Sprint 03 se incorporaron mediante la migración Sprint04UsuariosPermisos.
+### Migraciones aplicadas
 
-El módulo de Mantenimiento y Soporte Técnico se encuentra implementado y cuenta con pruebas funcionales de integración. 
-Sin embargo, queda pendiente conciliar el historial de migraciones antes de realizar la integración definitiva en master.
+| Identificador | Migración | Estado |
+|---|---|---|
+| 20261126035106 | Sprint01Inicial | Aplicada |
+| 20261126042706 | Sprint02Prestamos | Aplicada |
+| 20261126053529 | Sprint03Mantenimiento | Aplicada |
+| 20261202190059 | Sprint04UsuariosPermisos | Aplicada |
+| 20261202225324 | Sprint05DashboardReportes | Aplicada |
+
+Las cinco migraciones fueron verificadas mediante Entity Framework Core, obteniendo el estado `True` para cada una en la base de datos de integración.
+
+### Conciliación del historial de migraciones
+
+Durante la integración se identificó que la migración original del Sprint 04 incluía operaciones correspondientes al Sprint 03.
+
+Para solucionar esta situación:
+
+- Se conservó la migración independiente del Sprint 03.
+- Se eliminaron de la migración del Sprint 04 las operaciones duplicadas correspondientes a mantenimiento.
+- Se conservaron los campos Correo, Suspendido, Telefono y VersionSesion de la tabla Usuarios.
+- Se conservó la creación de la tabla EventosAuditoria.
+- Se mantuvo la migración del Sprint 05 con sus tablas AccesosDashboard y ConfiguracionesDashboard.
+- Se verificó la compatibilidad entre el modelo de datos y el ModelSnapshot mediante migraciones temporales sin operaciones pendientes.
+- Se retiraron las migraciones temporales después de la verificación.
+
+Las primeras cuatro migraciones se aplicaron sobre una nueva base de datos de integración. Posteriormente, se aplicó la quinta migración sobre esa misma base de datos, sin errores ni duplicación de tablas.
+
+### Conservación de evidencias anteriores
+
+La base de datos `ConectaInventoryDB_Final` se conserva como entorno de las pruebas funcionales realizadas anteriormente.
+
+Esta base contiene un historial de migraciones anterior a la conciliación y no debe utilizarse como destino de las migraciones corregidas sin realizar previamente un proceso específico de revisión y adaptación.
 
 ## Instalación y ejecución local
 
@@ -160,21 +188,34 @@ Sin embargo, queda pendiente conciliar el historial de migraciones antes de real
 ### Procedimiento
 
 1. Clonar o descargar el repositorio.
-2. Abrir la solución en Visual Studio.
-3. Restaurar las dependencias NuGet.
-4. Revisar appsettings.json y appsettings.Development.json.
-5. Compilar la solución.
-6. Abrir la Consola del Administrador de paquetes NuGet.
-7. Consultar las migraciones disponibles:
+2. Seleccionar la rama que contiene la integración de los cinco sprints.
+3. Abrir la solución en Visual Studio.
+4. Restaurar las dependencias NuGet.
+5. Revisar `appsettings.json` y `appsettings.Development.json`.
+6. Compilar la solución.
+7. Abrir la Consola del Administrador de paquetes NuGet.
+8. Consultar las migraciones disponibles:
 
-    Get-Migration -Context ConectaInventoryContext
+```powershell
+Get-Migration -Context ConectaInventoryContext
+```
 
-8. Verificar la base de datos de destino y la compatibilidad de las migraciones.
-9. Una vez verificada la compatibilidad, aplicar las migraciones:
+9. Verificar la base de datos de destino.
+10. Aplicar las migraciones:
 
-    Update-Database -Context ConectaInventoryContext
+```powershell
+Update-Database -Context ConectaInventoryContext -Connection "Server=(localdb)\mssqllocaldb;Database=ConectaInventoryDB_Integracion;Trusted_Connection=True;MultipleActiveResultSets=true"
+```
 
-10. Ejecutar la aplicación en el entorno Development mediante F5.
+11. Verificar el estado de las migraciones:
+
+```powershell
+Get-Migration -Context ConectaInventoryContext -Connection "Server=(localdb)\mssqllocaldb;Database=ConectaInventoryDB_Integracion;Trusted_Connection=True;MultipleActiveResultSets=true"
+```
+
+12. Ejecutar la aplicación en el entorno Development mediante F5.
+
+El inicializador de la base de datos aplica las migraciones pendientes durante el inicio de la aplicación y registra los datos iniciales necesarios. Las cuentas de demostración se generan en el entorno de desarrollo.
 
 No aplicar migraciones sobre bases existentes sin revisar su historial y realizar una copia de respaldo.
 
@@ -198,23 +239,80 @@ Durante el desarrollo se realizaron pruebas funcionales de los diferentes módul
 
 ### Resultados observados del Sprint 05
 
+Las pruebas funcionales originales se realizaron en la base de datos `ConectaInventoryDB_Final`.
+
 - Visualización del dashboard sin registros.
 - Actualización de indicadores después del alta de equipos.
 - Actualización de indicadores después de registrar un préstamo.
 - Visualización de equipos disponibles, prestados y en mantenimiento.
 - Consulta de rotación por categoría.
 - Visualización de préstamos próximos a vencer.
-- Modificación de parámetros generales.
+- Modificación y persistencia de parámetros generales.
 - Configuración de accesos directos.
+- Generación de reportes PDF y Excel.
 - Restricción de acceso para el rol Beneficiario.
 - Integración funcional con inventario, préstamos y mantenimiento.
 
-Los resultados detallados y las verificaciones pendientes se encuentran en la documentación de cada sprint.
+### Pruebas técnicas de integración final
+
+Entorno: `ConectaInventoryDB_Integracion`.
+
+Rama: `integration/sprint05`.
+
+| Verificación | Resultado |
+|---|---|
+| Restauración de dependencias | Satisfactoria |
+| Recompilación de la solución | Satisfactoria |
+| Errores de compilación | 0 |
+| Advertencias de compilación | 1 |
+| Compatibilidad del ModelSnapshot | Satisfactoria |
+| Conciliación de migraciones | Satisfactoria |
+| Migraciones aplicadas | 5 de 5 |
+| Cadenas de conexión | Verificadas |
+
+La advertencia CS9113 corresponde al parámetro hasher no utilizado en MantenimientoController.cs. Esta advertencia no impidió la compilación ni la ejecución de las pruebas realizadas.
+
+### Pruebas funcionales de integración final
+
+| Identificador | Verificación | Resultado |
+|---|---|---|
+| PI-01 | Inicio de sesión como administrador | Satisfactorio |
+| PI-02 | Acceso al inventario y Stock | Satisfactorio |
+| PI-03 | Acceso a préstamos y solicitudes | Satisfactorio |
+| PI-04 | Acceso a reportes de mantenimiento y perfiles técnicos | Satisfactorio |
+| PI-05 | Acceso a gestión de usuarios y auditoría | Satisfactorio |
+| PI-06 | Visualización de indicadores y gráficas del dashboard | Satisfactorio |
+| PI-07 | Exportación de reportes PDF y Excel | Satisfactorio |
+
+Resultado: 7 de 7 comprobaciones básicas de integración satisfactorias.
+
+Estas comprobaciones permitieron verificar el funcionamiento conjunto de los cinco módulos sobre una misma base de datos con el historial de migraciones conciliado.
+
+Las pruebas finales de integración complementan las pruebas funcionales realizadas anteriormente y no constituyen una regresión exhaustiva de todos los casos de uso.
 
 ## Documentación complementaria
 
+- [Documentación del Sprint 02](Documentacion/README-Sprint02.md)
+- [Pruebas del Sprint 03](Documentacion/Pruebas-Sprint03.md)
 - [Pruebas del Sprint 04](Documentacion/Pruebas-Sprint04.md)
 - [Pruebas del Sprint 05](Documentacion/Pruebas-Sprint05.md)
+
+## Control de versiones e integración
+
+Ramas correspondientes al desarrollo y la integración:
+
+| Rama | Propósito |
+|---|---|
+| master | Rama principal del proyecto |
+| feature/sprint03-mantenimiento | Desarrollo del Sprint 03 |
+| feature/sprint04-usuarios | Desarrollo del Sprint 04 |
+| feature/sprint05-dashboard | Desarrollo del Sprint 05 |
+| integration/sprint04 | Integración de los primeros cuatro sprints |
+| integration/sprint05 | Integración de los cinco sprints |
+
+La integración local se realizó de manera incremental, conservando las funcionalidades implementadas y corrigiendo los conflictos entre ramas.
+
+La publicación de las ramas de integración y su incorporación en master se realizarán mediante el flujo de control de versiones establecido para el proyecto.
 
 ## Seguridad
 
@@ -231,12 +329,13 @@ No publicar contraseñas reales, información personal, bases de datos ni docume
 
 ## Limitaciones y verificaciones pendientes
 
-- Conciliar las migraciones de los sprints 03 y 04.
-- Verificar la integración definitiva de las ramas en master.
+- Publicar las ramas de integración en GitHub.
+- Completar la incorporación definitiva de los cinco sprints en master.
 - Completar las pruebas de regresión de los cinco módulos.
 - Completar las pruebas complementarias de seguridad y validación de parámetros.
 - Verificar exhaustivamente la correspondencia entre los reportes exportados y los registros del sistema.
 - Validar la generación de alertas preventivas con datos de mantenimiento.
+- Revisar la advertencia CS9113 correspondiente al parámetro hasher no utilizado.
 - Las exportaciones de Excel contienen valores de texto.
 - Las consultas del dashboard se realizan por separado y no constituyen una única captura transaccional de los datos.
 
@@ -245,3 +344,7 @@ No publicar contraseñas reales, información personal, bases de datos ni docume
 Proyecto desarrollado en el marco de la asignatura Análisis de Sistemas de la Universidad Distrital Francisco José de Caldas.
 
 El desarrollo se organizó en cinco sprints, siguiendo una implementación incremental de los módulos del sistema.
+
+La integración local permitió consolidar los componentes desarrollados, establecer un historial coherente de migraciones y comprobar el funcionamiento conjunto de los cinco módulos.
+
+El sistema constituye una solución académica orientada a la gestión centralizada de activos tecnológicos, préstamos, mantenimiento, usuarios e indicadores administrativos de la Fundación ConectaRed.
