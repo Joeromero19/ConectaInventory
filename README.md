@@ -135,14 +135,17 @@ Cadena de conexión:
 
 | Identificador | Migración |
 |---|---|
-| 20261126035106 | Sprint01Inicial |
-| 20261126042706 | Sprint02Prestamos |
-| 20261202190059 | Sprint04UsuariosPermisos |
-| 20261202225324 | Sprint05DashboardReportes |
+| 20261126035106 | Sprint01Inicial | Aplicada
+| 20261126042706 | Sprint02Prestamos | Aplicada
+| 20261126050506 | Sprint03Mantenimiento | Pendiente de conciliacion
+| 20261202190059 | Sprint04UsuariosPermisos | Aplicada, incluye componentes del Sprint 03
+| 20261202225324 | Sprint05DashboardReportes | Aplicada
 
-La migración del Sprint 04 incorpora cambios de usuarios y auditoría, además de componentes recuperados del módulo de mantenimiento.
+La migración independiente Sprint03Mantenimiento pertenece a la rama feature/sprint03-mantenimiento. 
+En el entorno local integrado, los componentes del Sprint 03 se incorporaron mediante la migración Sprint04UsuariosPermisos.
 
-Se debe verificar su compatibilidad con la migración independiente del Sprint 03 antes de integrar las ramas o actualizar otras bases de datos.
+El módulo de Mantenimiento y Soporte Técnico se encuentra implementado y cuenta con pruebas funcionales de integración. 
+Sin embargo, queda pendiente conciliar el historial de migraciones antes de realizar la integración definitiva en master.
 
 ## Instalación y ejecución local
 
