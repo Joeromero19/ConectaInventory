@@ -41,7 +41,7 @@ namespace ConectaInventory.Migrations
                     b.HasIndex("SolicitudBajaId")
                         .IsUnique();
 
-                    b.ToTable("Actas");
+                    b.ToTable("Actas", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.ActaEntrega", b =>
@@ -87,7 +87,7 @@ namespace ConectaInventory.Migrations
                     b.HasIndex("EntregaId")
                         .IsUnique();
 
-                    b.ToTable("ActasEntrega");
+                    b.ToTable("ActasEntrega", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.AlertaPreventiva", b =>
@@ -111,7 +111,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("EquipoId");
 
-                    b.ToTable("AlertasPreventivas");
+                    b.ToTable("AlertasPreventivas", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.Beneficiario", b =>
@@ -135,7 +135,7 @@ namespace ConectaInventory.Migrations
                     b.HasIndex("UsuarioId")
                         .IsUnique();
 
-                    b.ToTable("Beneficiarios");
+                    b.ToTable("Beneficiarios", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.CategoriaEquipo", b =>
@@ -156,7 +156,7 @@ namespace ConectaInventory.Migrations
                     b.HasIndex("Nombre")
                         .IsUnique();
 
-                    b.ToTable("Categorias");
+                    b.ToTable("Categorias", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.CodigoQR", b =>
@@ -189,7 +189,7 @@ namespace ConectaInventory.Migrations
                     b.HasIndex("Valor")
                         .IsUnique();
 
-                    b.ToTable("CodigosQR");
+                    b.ToTable("CodigosQR", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.DetalleDevolucion", b =>
@@ -237,7 +237,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("PrestamoId", "EquipoId");
 
-                    b.ToTable("DetallesDevolucion");
+                    b.ToTable("DetallesDevolucion", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.DetallePrestamo", b =>
@@ -258,7 +258,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("EquipoId");
 
-                    b.ToTable("DetallesPrestamo");
+                    b.ToTable("DetallesPrestamo", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.DetalleSolicitud", b =>
@@ -294,7 +294,7 @@ namespace ConectaInventory.Migrations
                     b.HasIndex("SolicitudPrestamoId", "CategoriaEquipoId")
                         .IsUnique();
 
-                    b.ToTable("DetallesSolicitud", t =>
+                    b.ToTable("DetallesSolicitud", null, t =>
                         {
                             t.HasCheckConstraint("CK_DetallesSolicitud_Cantidades", "[CantidadSolicitada] > 0 AND [CantidadReservada] >= 0 AND ([CantidadAprobada] IS NULL OR [CantidadAprobada] > 0) AND ([CantidadPropuesta] IS NULL OR [CantidadPropuesta] >= 0)");
                         });
@@ -332,7 +332,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("ResponsableId");
 
-                    b.ToTable("Devoluciones");
+                    b.ToTable("Devoluciones", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.DiagnosticoTecnico", b =>
@@ -366,7 +366,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("ResponsableId");
 
-                    b.ToTable("Diagnosticos");
+                    b.ToTable("Diagnosticos", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.Donante", b =>
@@ -391,7 +391,7 @@ namespace ConectaInventory.Migrations
                     b.HasIndex("Nombre")
                         .IsUnique();
 
-                    b.ToTable("Donantes");
+                    b.ToTable("Donantes", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.Entrega", b =>
@@ -428,7 +428,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("ResponsableId");
 
-                    b.ToTable("Entregas");
+                    b.ToTable("Entregas", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.Equipo", b =>
@@ -487,7 +487,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("UbicacionBodegaId");
 
-                    b.ToTable("Equipos");
+                    b.ToTable("Equipos", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.EventoAuditoria", b =>
@@ -519,7 +519,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("EventosAuditoria");
+                    b.ToTable("EventosAuditoria", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.EventoPrestamo", b =>
@@ -550,7 +550,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("EventosPrestamo");
+                    b.ToTable("EventosPrestamo", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.HistorialMantenimiento", b =>
@@ -581,7 +581,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("ResponsableId");
 
-                    b.ToTable("HistorialesMantenimiento");
+                    b.ToTable("HistorialesMantenimiento", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.Mantenimiento", b =>
@@ -638,7 +638,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("TecnicoId");
 
-                    b.ToTable("Mantenimientos");
+                    b.ToTable("Mantenimientos", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.MovimientoInventario", b =>
@@ -679,7 +679,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("UbicacionOrigenId");
 
-                    b.ToTable("Movimientos");
+                    b.ToTable("Movimientos", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.PerfilTecnico", b =>
@@ -709,7 +709,7 @@ namespace ConectaInventory.Migrations
                     b.HasIndex("UsuarioId")
                         .IsUnique();
 
-                    b.ToTable("PerfilesTecnicos");
+                    b.ToTable("PerfilesTecnicos", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.Prestamo", b =>
@@ -759,7 +759,7 @@ namespace ConectaInventory.Migrations
                     b.HasIndex("SolicitudPrestamoId")
                         .IsUnique();
 
-                    b.ToTable("Prestamos", t =>
+                    b.ToTable("Prestamos", null, t =>
                         {
                             t.HasCheckConstraint("CK_Prestamo_Estado", "[Estado] IN ('Activo','Vencido','Devuelto','Cerrado')");
                         });
@@ -805,7 +805,7 @@ namespace ConectaInventory.Migrations
                     b.HasIndex("DonanteId", "Lote")
                         .IsUnique();
 
-                    b.ToTable("Recepciones");
+                    b.ToTable("Recepciones", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.RepuestoMantenimiento", b =>
@@ -834,7 +834,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("MantenimientoId");
 
-                    b.ToTable("RepuestosMantenimiento", t =>
+                    b.ToTable("RepuestosMantenimiento", null, t =>
                         {
                             t.HasCheckConstraint("CK_Repuesto_CantidadCosto", "[Cantidad] > 0 AND [CostoUnitario] >= 0");
                         });
@@ -888,7 +888,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("SolicitanteId");
 
-                    b.ToTable("SolicitudesBaja");
+                    b.ToTable("SolicitudesBaja", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.SolicitudPrestamo", b =>
@@ -944,7 +944,7 @@ namespace ConectaInventory.Migrations
 
                     b.HasIndex("BeneficiarioId", "FechaInicioPrevista", "FechaFinPrevista", "Estado");
 
-                    b.ToTable("SolicitudesPrestamo", t =>
+                    b.ToTable("SolicitudesPrestamo", null, t =>
                         {
                             t.HasCheckConstraint("CK_Solicitud_Estado", "[Estado] IN ('Borrador','Pendiente','EnRevision','PendienteAjuste','Aprobada','Rechazada','Cancelada','Materializada')");
 
@@ -973,7 +973,7 @@ namespace ConectaInventory.Migrations
                     b.HasIndex("Nombre")
                         .IsUnique();
 
-                    b.ToTable("Ubicaciones");
+                    b.ToTable("Ubicaciones", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.Usuario", b =>
@@ -1020,7 +1020,7 @@ namespace ConectaInventory.Migrations
                     b.HasIndex("NombreUsuario")
                         .IsUnique();
 
-                    b.ToTable("Usuarios");
+                    b.ToTable("Usuarios", (string)null);
                 });
 
             modelBuilder.Entity("ConectaInventory.Models.ActaBaja", b =>
