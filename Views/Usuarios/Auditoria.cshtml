@@ -1,0 +1,6 @@
+@model List<EventoAuditoria>
+@{ ViewData["Title"]="Auditoría"; }
+<h1>Auditoría de usuarios</h1><p>Últimos 500 eventos coincidentes. Fechas UTC.</p>
+<form method="get" class="row g-2 mb-3"><div class="col"><label>ID de usuario</label><input name="usuarioId" type="number" class="form-control"/></div><div class="col"><label>Acción</label><input name="accion" class="form-control"/></div><div class="col"><label>Desde</label><input name="desde" type="date" class="form-control"/></div><div class="col"><label>Hasta</label><input name="hasta" type="date" class="form-control"/></div><div class="col align-self-end"><button class="btn btn-primary">Filtrar</button></div></form>
+@if(Model.Count==0){<p>No hay eventos coincidentes.</p>}
+<table class="table table-striped"><thead><tr><th>Fecha UTC</th><th>Actor ID</th><th>Usuario ID</th><th>Acción</th><th>Detalle</th></tr></thead><tbody>@foreach(var e in Model){<tr><td>@e.Fecha.ToString("yyyy-MM-dd HH:mm:ss")</td><td>@e.ActorId</td><td>@e.UsuarioId</td><td>@e.Accion</td><td>@e.Detalle</td></tr>}</tbody></table>

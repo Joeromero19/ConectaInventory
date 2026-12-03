@@ -16,5 +16,10 @@ public class Usuario
     [Required]
     public string PasswordHash { get; set; } = string.Empty;
 
+    [StringLength(150), EmailAddress] public string? Correo { get; set; }
+    [StringLength(30)] public string? Telefono { get; set; }
+    public bool Suspendido { get; set; }
+    public int VersionSesion { get; set; }
+
     public RolUsuario Rol { get; set; }
 }

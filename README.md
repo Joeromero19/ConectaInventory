@@ -1,30 +1,236 @@
-# ConectaInventory – Sprint 03
-Universidad Distrital Francisco José de Caldas · Análisis de Sistemas · Grupo 301.
-ASP.NET Core MVC (.NET 10), EF Core 10, SQL Server LocalDB, Razor y Bootstrap.
-Base: feature/sprint02-prestamos, ZIP commit 2a5901fa62716ebcdbf717502835d6d8026ad116.
-Estado: integración candidata, revisión de código estática; sin compilación ni pruebas ejecutadas. Se conservan las dos migraciones anteriores y el README anterior en Documentacion/README-Sprint02.md.
+# ConectaInventory
 
-## Instalación y migración
-1. Extraer ZIP completo en una carpeta nueva. Abrir ConectaInventory.csproj en Visual Studio, restaurar NuGet y compilar Ctrl+Shift+B. No iniciar todavía.
-2. Herramientas > Administrador de paquetes NuGet > Consola del Administrador de paquetes. Seleccionar ConectaInventory como proyecto predeterminado y de inicio.
-3. Ejecutar `Add-Migration Sprint03Mantenimiento -Context ConectaInventoryContext`. Revisar que solo agregue las cinco tablas del módulo, índices y relaciones; detenerse si elimina tablas/columnas anteriores. No borrar Migrations.
-4. Ejecutar `Update-Database -Context ConectaInventoryContext -Connection "Server=(localdb)\mssqllocaldb;Database=ConectaInventoryDB_Sprint03_Pruebas;Trusted_Connection=True;MultipleActiveResultSets=true"`.
-5. F5. Ambos appsettings apuntan a la base de pruebas nueva. Si ya existe esa base, verificar su contenido antes de migrar o elegir otro nombre en ambos archivos y en el comando. No aplicar a la BD original.
-6. Seguir Documentacion/Pruebas-Sprint03.md y Pruebas-Sprint02.md. Conservar la migración nueva y snapshot para Git.
+Sistema de gestión de inventario y activos tecnológicos para
+la Fundación Comunitaria de Apoyo Tecnológico ConectaRed.
 
-## Cuentas demo (Development)
-Iguales a Sprint 02 (ver README anterior): admin, soporte, bodeguero, beneficiario, beneficiario2. Los perfiles técnicos existentes se inicializan como General, activos y disponibles. El administrador puede registrar técnicos y editar perfiles; no se implementa el módulo general de usuarios.
+Universidad Distrital Francisco José de Caldas.
+Análisis de Sistemas – Grupo 301.
 
-## Arquitectura e historias
-Razor → MantenimientoController → MantenimientoService → ConectaInventoryContext. La gestión básica de perfiles y consultas reside en el controlador.
-- HU-0301: reporte manual, remisiones pendientes y vínculo DetalleDevolucionId, bloqueo de duplicados abiertos.
-- HU-0302: asignación/reasignación administrativa, especialidad visible, técnico activo y disponible.
-- HU-0303: Asignado → EnRevision → Reparado/Irreparable. Técnico responsable o administrador; historial. Reparado devuelve a Disponible; Irreparable deja EnDiagnostico y genera diagnóstico NoApto para el flujo de baja del Sprint 01.
-- HU-0304: actividades, repuestos, cantidades, costos e historial.
-- HU-0305: consulta de alertas persistidas, filtro vencidas. No hay generación automática porque no se definió periodicidad; usar datos de prueba indicados.
+## Tecnologías utilizadas
 
-## Decisiones y límites
-No se crea reporte automáticamente al devolver: soporte lo registra. No hay baja automática. Se bloquea diagnóstico y baja paralelos durante mantenimiento abierto. La selección de técnico es manual. La cuenta inactiva conserva historial; se bloquea acceso al módulo de mantenimiento, no al resto del sistema (M04 pendiente). El administrador puede intervenir y queda registrado como responsable; no hay autorización de urgencia independiente. No se implementan M04/M05 completos. No se certifica concurrencia, regresión, compilación ni migración hasta probar en SQL Server real. Revisar diccionario de datos con la migración definitiva. Las pruebas deben usar datos ficticios.
+- ASP.NET Core MVC (.NET 10).
+- Entity Framework Core 10.
+- SQL Server LocalDB.
+- Razor.
+- Bootstrap.
+- C#.
+- Visual Studio.
+- Git y GitHub.
 
-## GitHub
-Partir de feature/sprint02-prestamos, crear feature/sprint03-mantenimiento, copiar el ZIP de cambios sobre la carpeta del csproj, conservar .git y migraciones previas. Copiar también los archivos de la migración nueva generados al probar (incluido snapshot). Revisar git status y git diff, compilar y probar antes de commit/push. No subir bin, obj, .vs, bases de datos ni credenciales reales.
+## Estado del desarrollo
+
+Actualización: diciembre de 2026.
+
+| Sprint | Módulo | Estado |
+|---|---|---|
+| Sprint 01 | Gestión de Inventario y Activos | Implementado e integrado |
+| Sprint 02 | Control de Préstamos y Solicitudes | Implementado e integrado |
+| Sprint 03 | Mantenimiento y Soporte Técnico | Implementado e integrado |
+| Sprint 04 | Gestión de Usuarios y Permisos | Implementado, probado e integrado localmente |
+| Sprint 05 | Dashboard y Reportes | Implementado en rama independiente, pendiente de integración |
+
+La integración local de los primeros cuatro sprints se
+validó mediante compilación, ejecución de migraciones y
+pruebas funcionales básicas.
+
+La publicación definitiva en master y las pruebas de
+regresión completas se encuentran pendientes.
+
+## Sprint 04 – Gestión de Usuarios y Permisos
+
+Rama original: feature/sprint04-usuarios.
+
+Commit de implementación: 4c60f16a.
+
+Rama de integración: integration/sprint04.
+
+### Funcionalidades
+
+- Registro de usuarios.
+- Administración de roles.
+- Actualización de perfiles personales.
+- Cambio de contraseña.
+- Control de acceso según el rol.
+- Suspensión y reactivación de cuentas.
+- Invalidación de sesiones mediante versionado.
+- Registro y consulta de eventos de auditoría.
+
+### Roles del sistema
+
+| Rol | Responsabilidad general |
+|---|---|
+| Administrador | Administración y supervisión del sistema |
+| Bodeguero | Operaciones de inventario, entregas y devoluciones |
+| SoporteTecnico | Diagnóstico, mantenimiento y soporte |
+| Beneficiario | Solicitudes y consulta de sus préstamos |
+
+### Arquitectura
+
+Se conserva la arquitectura MVC utilizada en los sprints
+anteriores.
+
+Componentes principales del Sprint 04:
+
+- Controllers/UsuariosController.cs
+- Controllers/AccountController.cs
+- Models/Usuario.cs
+- Models/EventoAuditoria.cs
+- Data/ConectaInventoryContext.cs
+- Views/Usuarios/
+- Program.cs
+
+La autenticación y autorización se integran con el control
+de roles y el estado de las cuentas.
+
+### Base de datos
+
+Base de datos local de integración:
+
+ConectaInventoryDB_Integracion
+
+Cadena de conexión:
+
+```text
+Server=(localdb)\mssqllocaldb;Database=ConectaInventoryDB_Integracion;Trusted_Connection=True;MultipleActiveResultSets=true
+```
+
+La base de datos ConectaInventoryDB_Final se conserva
+como respaldo de los registros y evidencias de las
+pruebas funcionales anteriores.
+
+### Historial de migraciones
+
+| Identificador | Sprint | Aplicada en integración |
+|---|---|---|
+| 20261126035106_Sprint01Inicial | Sprint 01 | Sí |
+| 20261126042706_Sprint02Prestamos | Sprint 02 | Sí |
+| 20261126053529_Sprint03Mantenimiento | Sprint 03 | Sí |
+| 20261202190059_Sprint04UsuariosPermisos | Sprint 04 | Sí |
+
+Durante la integración se identificó que la migración
+original del Sprint 04 incluía operaciones correspondientes
+al módulo de mantenimiento.
+
+Se corrigió esta duplicación, conservando la migración
+independiente del Sprint 03 y limitando la migración
+del Sprint 04 a sus propios componentes.
+
+La migración del Sprint 04 incorpora:
+
+- Correo.
+- Teléfono.
+- Estado de suspensión.
+- Versionado de sesión.
+- Tabla EventosAuditoria.
+
+Las cuatro migraciones se ejecutaron correctamente sobre
+una base de datos nueva, sin errores ni duplicación de tablas.
+
+También se verificó la compatibilidad entre el modelo
+actual y el ModelSnapshot mediante una migración temporal
+sin operaciones, retirada después de la comprobación.
+
+### Instalación local
+
+1. Abrir la solución en Visual Studio.
+2. Restaurar las dependencias NuGet.
+3. Revisar appsettings.json y appsettings.Development.json.
+4. Verificar que la conexión apunte a una base compatible.
+5. Compilar la solución.
+6. Abrir la Consola del Administrador de paquetes NuGet.
+7. Consultar las migraciones disponibles:
+
+```powershell
+Get-Migration -Context ConectaInventoryContext
+```
+
+8. Aplicar las migraciones sobre la base de integración:
+
+```powershell
+Update-Database -Context ConectaInventoryContext -Connection "Server=(localdb)\mssqllocaldb;Database=ConectaInventoryDB_Integracion;Trusted_Connection=True;MultipleActiveResultSets=true"
+```
+
+9. Verificar el historial de migraciones.
+10. Ejecutar la aplicación en Development mediante F5.
+
+El inicializador DbInitializer aplica automáticamente
+las migraciones pendientes y crea los catálogos básicos.
+
+Los usuarios de demostración se generan únicamente
+en el entorno de desarrollo.
+
+No iniciar la aplicación ni aplicar migraciones sobre
+bases existentes sin verificar previamente su compatibilidad
+y realizar una copia de respaldo.
+
+### Pruebas funcionales
+
+Durante el desarrollo original del Sprint 04 se ejecutaron
+ocho escenarios principales con resultados satisfactorios.
+
+Consultar:
+
+[Resultados de pruebas Sprint 04](Documentacion/Pruebas-Sprint04.md)
+
+### Pruebas de integración
+
+Se realizaron las siguientes comprobaciones sobre
+ConectaInventoryDB_Integracion:
+
+| Comprobación | Resultado |
+|---|---|
+| Compilación de la solución | Correcta |
+| Compatibilidad del modelo y ModelSnapshot | Correcta |
+| Ejecución de las cuatro migraciones | Correcta |
+| Inicio de sesión como administrador | Correcto |
+| Acceso a Inventario y Stock | Correcto |
+| Acceso a Préstamos y Solicitudes | Correcto |
+| Acceso a Mantenimiento y perfiles técnicos | Correcto |
+| Acceso a Gestión de Usuarios | Correcto |
+| Acceso a Auditoría de Usuarios | Correcto |
+
+Estas comprobaciones corresponden a una validación
+funcional básica de la integración y no sustituyen
+las pruebas completas de regresión.
+
+### Seguridad
+
+- Control de acceso mediante roles.
+- Verificación del estado de las cuentas.
+- Invalidación de sesiones cuando corresponde.
+- Registro de eventos de auditoría.
+- Protección de credenciales mediante hash.
+
+No publicar contraseñas reales, bases de datos, información
+personal ni documentos institucionales confidenciales.
+
+Las credenciales de demostración deben sustituirse antes
+de cualquier despliegue en producción.
+
+### Limitaciones y pendientes
+
+- Ejecutar las pruebas complementarias de seguridad.
+- Ejecutar las pruebas completas de regresión.
+- Revisar la advertencia de compilación CS9113 correspondiente
+  al parámetro hasher no utilizado en MantenimientoController.
+- Integrar el Sprint 05.
+- Validar las cinco migraciones del sistema completo.
+- Publicar las ramas correspondientes en GitHub.
+- Verificar la integración definitiva en master.
+
+La compatibilidad de migraciones se verificó sobre una
+base nueva. No se garantiza la actualización directa de
+bases antiguas que tengan historiales de migración diferentes.
+
+---
+
+## Documentación histórica
+
+La documentación técnica de los sprints anteriores
+se conserva en la carpeta Documentacion.
+
+- [Documentación Sprint 02](Documentacion/README-Sprint02.md)
+- [Resultados de pruebas Sprint 03](Documentacion/Pruebas-Sprint03.md)
+- [Resultados de pruebas Sprint 04](Documentacion/Pruebas-Sprint04.md)
+
+---

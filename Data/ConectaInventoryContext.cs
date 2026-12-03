@@ -9,6 +9,7 @@ namespace ConectaInventory.Data
         {
         }
 
+        public DbSet<EventoAuditoria> EventosAuditoria { get; set; }
         public DbSet<Usuario> Usuarios { get; set; }
         public DbSet<CategoriaEquipo> Categorias { get; set; }
         public DbSet<UbicacionBodega> Ubicaciones { get; set; }

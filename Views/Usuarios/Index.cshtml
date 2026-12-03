@@ -1,0 +1,15 @@
+@model List<Usuario>
+@{ ViewData["Title"]="Usuarios y permisos"; }
+<h1>Usuarios y permisos</h1>
+<div class="card p-3 mb-4"><h2 class="h5">Registrar usuario y asignar rol</h2>
+<form asp-action="Crear" method="post" class="row g-2">
+<div class="col-md-3"><label>Usuario</label><input name="login" class="form-control" required maxlength="50" /></div>
+<div class="col-md-3"><label>Nombre completo</label><input name="nombre" class="form-control" required maxlength="100" /></div>
+<div class="col-md-3"><label>Contraseña</label><input name="clave" type="password" autocomplete="new-password" class="form-control" required minlength="8" maxlength="128" /></div>
+<div class="col-md-3"><label>Rol</label><select name="rol" class="form-select">@foreach(var r in Enum.GetValues<RolUsuario>()){<option value="@r">@r</option>}</select></div>
+<div class="col-md-4"><label>Correo</label><input name="correo" type="email" class="form-control" maxlength="150" /></div>
+<div class="col-md-4"><label>Teléfono</label><input name="telefono" class="form-control" maxlength="30" /></div>
+<div class="col-md-4 align-self-end"><button class="btn btn-primary">Registrar</button></div></form></div>
+<div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>ID</th><th>Usuario</th><th>Nombre</th><th>Estado</th><th>Rol</th><th>Acción</th></tr></thead><tbody>
+@foreach(var u in Model){<tr><td>@u.Id</td><td>@u.NombreUsuario</td><td>@u.NombreCompleto</td><td>@(u.Suspendido?"Suspendido":"Activo")</td><td><form asp-action="CambiarRol" method="post" class="d-flex gap-2"><input type="hidden" name="id" value="@u.Id"/><select name="rol" class="form-select form-select-sm">@foreach(var r in Enum.GetValues<RolUsuario>()){<option value="@r" selected="@(r==u.Rol)">@r</option>}</select><button class="btn btn-outline-primary btn-sm">Cambiar</button></form></td><td><form asp-action="Estado" method="post"><input type="hidden" name="id" value="@u.Id"/><input type="hidden" name="suspendido" value="@(!u.Suspendido ? "true" : "false")"/><button class="btn btn-outline-secondary btn-sm">@(u.Suspendido?"Activar":"Suspender")</button></form></td></tr>}
+</tbody></table></div>

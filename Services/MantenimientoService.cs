@@ -31,7 +31,7 @@ public class MantenimientoService(ConectaInventoryContext db) {
  var m=await db.Mantenimientos.Include(x=>x.Historial).FirstOrDefaultAsync(x=>x.Id==id);
  if(!Admin)return Error("Solo administrador.",id);
  if(m==null||!m.Abierto)return Error("Mantenimiento no disponible.");
- if(!await db.Usuarios.AnyAsync(u=>u.Id==tecnicoId&&u.Rol==RolUsuario.SoporteTecnico))return Error("Técnico inexistente",id);
+ if(!await db.Usuarios.AnyAsync(u=>u.Id==tecnicoId&&!u.Suspendido&&u.Rol==RolUsuario.SoporteTecnico))return Error("Técnico inexistente",id);
  var perfil=await db.PerfilesTecnicos.FirstOrDefaultAsync(p=>p.UsuarioId==tecnicoId);
  if(perfil==null||!perfil.Activo||!perfil.Disponible)return Error("Técnico no habilitado o no disponible",id);
  Evento(m,$"Asignación: {m.TecnicoId?.ToString()??"sin asignar"} → {tecnicoId}"); m.TecnicoId=tecnicoId; if(m.Estado==EstadoMantenimiento.Pendiente)m.Estado=EstadoMantenimiento.Asignado;

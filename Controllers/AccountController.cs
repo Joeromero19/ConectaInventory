@@ -33,9 +33,11 @@ public class AccountController : Controller
 
         var login = vm.NombreUsuario.Trim();
         var usuario = await _db.Usuarios.FirstOrDefaultAsync(u => u.NombreUsuario == login);
-        var valido = usuario != null &&
+        var valido = usuario != null && !usuario.Suspendido &&
             _hasher.VerifyHashedPassword(usuario, usuario.PasswordHash, vm.Clave) != PasswordVerificationResult.Failed;
 
+        _db.EventosAuditoria.Add(new EventoAuditoria { ActorId = valido ? usuario!.Id : null, UsuarioId = usuario?.Id, Accion = valido ? "Inicio de sesión" : "Acceso rechazado" });
+        await _db.SaveChangesAsync();
         if (!valido)
         {
             ModelState.AddModelError("", "Usuario o clave incorrectos.");
@@ -47,7 +49,8 @@ public class AccountController : Controller
         {
             new(ClaimTypes.NameIdentifier, usuario!.Id.ToString()),
             new(ClaimTypes.Name, usuario.NombreCompleto),
-            new(ClaimTypes.Role, usuario.Rol.ToString())
+            new(ClaimTypes.Role, usuario.Rol.ToString()),
+            new("version_sesion", usuario.VersionSesion.ToString())
         };
         var identidad = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identidad));
@@ -60,6 +63,10 @@ public class AccountController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
+        if (int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id)) {
+            _db.EventosAuditoria.Add(new EventoAuditoria { ActorId=id, UsuarioId=id, Accion="Cierre de sesión" });
+            await _db.SaveChangesAsync();
+        }
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         return RedirectToAction(nameof(Login));
     }

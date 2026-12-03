@@ -27,6 +27,18 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         opciones.LoginPath = "/Account/Login";
         opciones.AccessDeniedPath = "/Account/AccessDenied";
         opciones.ExpireTimeSpan = TimeSpan.FromHours(8);
+        opciones.Events.OnValidatePrincipal = async contexto =>
+        {
+            var db = contexto.HttpContext.RequestServices.GetRequiredService<ConectaInventoryContext>();
+            var id = contexto.Principal?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            var version = contexto.Principal?.FindFirst("version_sesion")?.Value;
+            var usuario = int.TryParse(id, out var numero) ? await db.Usuarios.AsNoTracking().FirstOrDefaultAsync(u => u.Id == numero) : null;
+            if (usuario == null || usuario.Suspendido || version != usuario.VersionSesion.ToString() || contexto.Principal?.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value != usuario.Rol.ToString())
+            {
+                contexto.RejectPrincipal();
+                await Microsoft.AspNetCore.Authentication.AuthenticationHttpContextExtensions.SignOutAsync(contexto.HttpContext, CookieAuthenticationDefaults.AuthenticationScheme);
+            }
+        };
     });
 builder.Services.AddSingleton<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 
